@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinta-Nusantara - Portal Warisan Budaya Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 50%, #7f1d1d 100%);
+        }
+        
+        .card-modern {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-modern:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 1);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(220, 38, 38, 0.6); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-modern {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(220, 38, 38, 0.1);
+        }
+        
+        .interactive-map {
+            background: linear-gradient(45deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #dc2626;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #dc2626;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(to bottom, #dc2626, transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .stats-counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .search-highlight {
+            background: linear-gradient(120deg, #fef3c7 0%, #fde68a 100%);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-red-50 to-orange-50 min-h-screen">
+    
+    <!-- Hero Section -->
+    <header class="hero-gradient relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <div class="absolute inset-0">
+            <div class="floating-animation absolute top-10 left-10 text-6xl opacity-30">🏛️</div>
+            <div class="floating-animation absolute top-20 right-20 text-4xl opacity-20" style="animation-delay: -2s;">🎭</div>
+            <div class="floating-animation absolute bottom-20 left-1/4 text-5xl opacity-25" style="animation-delay: -4s;">🏠</div>
+            <div class="floating-animation absolute bottom-10 right-1/3 text-3xl opacity-30" style="animation-delay: -1s;">🎵</div>
+        </div>
+        
+        <div class="relative container mx-auto px-4 py-16 text-center text-white">
+            <div class="slide-in">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                    🇮🇩 Cinta-Nusantara
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90 max-w-3xl mx-auto leading-relaxed">
+                    Jelajahi kekayaan warisan budaya Nusantara dalam satu platform digital yang komprehensif dan interaktif
+                </p>
+                
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-8">
+                    <div class="glass-effect rounded-xl p-4">
+                        <div class="text-3xl font-bold stats-counter" data-target="17000">0</div>
+                        <div class="text-sm opacity-80">Pulau</div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-4">
+                        <div class="text-3xl font-bold stats-counter" data-target="300">0</div>
+                        <div class="text-sm opacity-80">Suku Bangsa</div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-4">
+                        <div class="text-3xl font-bold stats-counter" data-target="700">0</div>
+                        <div class="text-sm opacity-80">Bahasa Daerah</div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-4">
+                        <div class="text-3xl font-bold stats-counter" data-target="34">0</div>
+                        <div class="text-sm opacity-80">Provinsi</div>
+                    </div>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="max-w-2xl mx-auto">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="Cari budaya, daerah, atau tradisi..." 
+                            class="w-full px-6 py-4 text-lg rounded-full bg-white/90 backdrop-blur-sm text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-white/50 transition-all"
+                        >
+                        <button class="absolute right-2 top-2 bg-red-600 text-white p-2 rounded-full hover:bg-red-700 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="searchResults" class="hidden mt-4 bg-white/95 backdrop-blur-sm rounded-xl p-4 text-left text-gray-800 max-h-60 overflow-y-auto"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-modern sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center items-center py-4 gap-2">
+                <button onclick="showSection('overview')" class="nav-btn bg-gradient-to-r from-red-600 to-red-700 text-white px-6 py-3 rounded-full hover:from-red-700 hover:to-red-800 transition-all transform hover:scale-105 shadow-lg">
+                    📊 Ringkasan
+                </button>
+                <button onclick="showSection('symbols')" class="nav-btn bg-gradient-to-r from-yellow-600 to-orange-600 text-white px-6 py-3 rounded-full hover:from-yellow-700 hover:to-orange-700 transition-all transform hover:scale-105 shadow-lg">
+                    🏛️ Simbol Negara
+                </button>
+                <button onclick="showSection('culture')" class="nav-btn bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-full hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105 shadow-lg">
+                    🎭 Budaya Daerah
+                </button>
+                <button onclick="showSection('timeline')" class="nav-btn bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-3 rounded-full hover:from-blue-700 hover:to-indigo-700 transition-all transform hover:scale-105 shadow-lg">
+                    📅 Sejarah
+                </button>
+                <button onclick="showSection('interactive')" class="nav-btn bg-gradient-to-r from-green-600 to-teal-600 text-white px-6 py-3 rounded-full hover:from-green-700 hover:to-teal-700 transition-all transform hover:scale-105 shadow-lg">
+                    🗺️ Peta Interaktif
+                </button>
+                <button onclick="showSection('quiz')" class="nav-btn bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-3 rounded-full hover:from-indigo-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg">
+                    🧠 Kuis
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- Overview Section -->
+        <section id="overview" class="section-content">
+            <div class="grid lg:grid-cols-3 gap-8 mb-12">
+                <!-- Featured Content -->
+                <div class="lg:col-span-2">
+                    <div class="card-modern rounded-2xl p-8 shadow-xl">
+                        <h2 class="text-3xl font-bold text-gradient mb-6">🌟 Sorotan Hari Ini</h2>
+                        
+                        <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl p-6 mb-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                    🎉
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800">Hari Kemerdekaan Indonesia</h3>
+                                    <p class="text-gray-600">17 Agustus 1945 - 79 tahun yang lalu</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed">
+                                Pada tanggal 17 Agustus 1945, Ir. Soekarno dan Drs. Mohammad Hatta memproklamasikan kemerdekaan Indonesia 
+                                di Jalan Pegangsaan Timur 56, Jakarta. Peristiwa bersejarah ini menandai lahirnya Republik Indonesia 
+                                sebagai negara merdeka dan berdaulat.
+                            </p>
+                            <button onclick="showSection('timeline')" class="mt-4 bg-red-600 text-white px-6 py-2 rounded-full hover:bg-red-700 transition-colors">
+                                Pelajari Sejarah Lengkap →
+                            </button>
+                        </div>
+                        
+                        <!-- Quick Facts -->
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-blue-50 rounded-xl p-4">
+                                <h4 class="font-bold text-blue-800 mb-2">🏛️ Fakta Menarik</h4>
+                                <ul class="text-sm text-blue-700 space-y-1">
+                                    <li>• Indonesia adalah negara kepulauan terbesar di dunia</li>
+                                    <li>• Memiliki 3 zona waktu berbeda (WIB, WITA, WIT)</li>
+                                    <li>• Bahasa Indonesia digunakan oleh 270+ juta orang</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 rounded-xl p-4">
+                                <h4 class="font-bold text-green-800 mb-2">🌿 Keanekaragaman</h4>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>• 12% spesies mamalia dunia ada di Indonesia</li>
+                                    <li>• 17% spesies burung dunia hidup di sini</li>
+                                    <li>• Rumah bagi 25% spesies ikan dunia</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="space-y-6">
+                    <!-- Weather Widget -->
+                    <div class="card-modern rounded-2xl p-6 shadow-xl">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">🌤️ Cuaca Jakarta</h3>
+                        <div class="text-center">
+                            <div class="text-4xl mb-2">☀️</div>
+                            <div class="text-2xl font-bold text-gray-800">32°C</div>
+                            <div class="text-gray-600">Cerah Berawan</div>
+                            <div class="text-sm text-gray-500 mt-2">Kelembaban: 75%</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Links -->
+                    <div class="card-modern rounded-2xl p-6 shadow-xl">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">🔗 Tautan Cepat</h3>
+                        <div class="space-y-3">
+                            <a href="#" onclick="showSection('symbols')" class="block p-3 bg-red-50 rounded-lg hover:bg-red-100 transition-colors">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🏴</span>
+                                    <div>
+                                        <div class="font-semibold text-red-800">Bendera Merah Putih</div>
+                                        <div class="text-sm text-red-600">Simbol kemerdekaan</div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" onclick="showSection('culture')" class="block p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🎭</span>
+                                    <div>
+                                        <div class="font-semibold text-purple-800">Tari Tradisional</div>
+                                        <div class="text-sm text-purple-600">Kekayaan budaya</div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" onclick="showSection('interactive')" class="block p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🗺️</span>
+                                    <div>
+                                        <div class="font-semibold text-green-800">Peta Nusantara</div>
+                                        <div class="text-sm text-green-600">Jelajahi Indonesia</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Daily Quote -->
+                    <div class="card-modern rounded-2xl p-6 shadow-xl bg-gradient-to-br from-yellow-50 to-orange-50">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">💭 Kutipan Hari Ini</h3>
+                        <blockquote class="text-gray-700 italic mb-3">
+                            "Bangsa yang besar adalah bangsa yang menghormati jasa pahlawannya."
+                        </blockquote>
+                        <cite class="text-sm text-gray-600 font-semibold">- Ir. Soekarno</cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Symbols Section -->
+        <section id="symbols" class="section-content hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gradient mb-4">🏛️ Simbol Negara Indonesia</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Mengenal lebih dalam makna dan sejarah di balik simbol-simbol resmi Republik Indonesia
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                <!-- Bendera -->
+                <div class="card-modern rounded-2xl p-8 shadow-xl">
+                    <div class="text-center mb-6">
+                        <div class="w-64 h-40 mx-auto rounded-lg shadow-lg overflow-hidden pulse-glow">
+                            <svg viewBox="0 0 300 200" class="w-full h-full">
+                                <rect width="300" height="100" fill="#DC2626"/>
+                                <rect y="100" width="300" height="100" fill="#FFFFFF"/>
+                                <rect width="300" height="200" fill="url(#flagShine)" opacity="0.3">
+                                    <animateTransform attributeName="transform" type="translateX" values="-300; 300; -300" dur="4s" repeatCount="indefinite"/>
+                                </rect>
+                                <defs>
+                                    <linearGradient id="flagShine" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:transparent"/>
+                                        <stop offset="50%" style="stop-color:white;stop-opacity:0.8"/>
+                                        <stop offset="100%" style="stop-color:transparent"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-center mb-4 text-red-700">🏴 Sang Merah Putih</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-red-50 rounded-lg p-4">
+                            <h4 class="font-bold text-red-800 mb-2">Makna Warna:</h4>
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <div class="w-4 h-4 bg-red-600 rounded mr-3"></div>
+                                    <span><strong>Merah:</strong> Keberanian, semangat, dan darah para pahlawan</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-4 h-4 bg-white border-2 border-gray-300 rounded mr-3"></div>
+                                    <span><strong>Putih:</strong> Kesucian, kemurnian, dan perdamaian</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h4 class="font-bold text-blue-800 mb-2">Sejarah:</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Pertama kali dikibarkan: 17 Agustus 1945</li>
+                                <li>• Dijahit oleh: Ibu Fatmawati Soekarno</li>
+                                <li>• Ukuran resmi: Perbandingan 2:3</li>
+                                <li>• Disimpan di: Museum Nasional Indonesia</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-yellow-50 rounded-lg p-4">
+                            <h4 class="font-bold text-yellow-800 mb-2">Protokol Penggunaan:</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Dikibarkan dari terbit hingga terbenam matahari</li>
+                                <li>• Setengah tiang saat hari berkabung nasional</li>
+                                <li>• Tidak boleh menyentuh tanah</li>
+                                <li>• Harus dalam kondisi bersih dan tidak robek</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Garuda Pancasila -->
+                <div class="card-modern rounded-2xl p-8 shadow-xl">
+                    <div class="text-center mb-6">
+                        <div class="w-64 h-64 mx-auto">
+                            <svg viewBox="0 0 300 300" class="w-full h-full">
+                                <!-- Background circle -->
+                                <circle cx="150" cy="150" r="140" fill="url(#garudaGlow)" opacity="0.1"/>
+                                
+                                <!-- Garuda Wings -->
+                                <path d="M80 140 Q40 100 20 120 Q30 160 80 150 Q90 145 80 140" fill="url(#wingGrad)"/>
+                                <path d="M220 140 Q260 100 280 120 Q270 160 220 150 Q210 145 220 140" fill="url(#wingGrad)"/>
+                                
+                                <!-- Body -->
+                                <ellipse cx="150" cy="180" rx="35" ry="50" fill="url(#bodyGrad)"/>
+                                <ellipse cx="150" cy="160" rx="25" ry="30" fill="#CD853F"/>
+                                
+                                <!-- Head -->
+                                <circle cx="150" cy="120" r="25" fill="url(#headGrad)"/>
+                                <path d="M125 115 L110 120 L125 125 Q130 120 125 115" fill="#FFD700"/>
+                                
+                                <!-- Eyes -->
+                                <circle cx="140" cy="110" r="4" fill="white"/>
+                                <circle cx="140" cy="110" r="3" fill="black"/>
+                                <circle cx="140" cy="109" r="1" fill="white"/>
+                                
+                                <!-- Crown -->
+                                <path d="M130 95 L150 75 L170 95 Q160 100 150 95 Q140 100 130 95" fill="#FFD700"/>
+                                
+                                <!-- Pancasila Shield -->
+                                <rect x="135" y="150" width="30" height="40" fill="#DC2626" rx="3"/>
+                                <rect x="135" y="170" width="30" height="20" fill="#FFFFFF" rx="1"/>
+                                <circle cx="150" cy="160" r="3" fill="#FFD700"/>
+                                
+                                <!-- Tail feathers -->
+                                <path d="M150 230 Q120 260 100 280 Q130 270 150 240" fill="url(#tailGrad)"/>
+                                <path d="M150 230 Q180 260 200 280 Q170 270 150 240" fill="url(#tailGrad)"/>
+                                
+                                <defs>
+                                    <radialGradient id="garudaGlow">
+                                        <stop offset="0%" style="stop-color:#FFD700"/>
+                                        <stop offset="100%" style="stop-color:#B8860B"/>
+                                    </radialGradient>
+                                    <linearGradient id="wingGrad">
+                                        <stop offset="0%" style="stop-color:#DAA520"/>
+                                        <stop offset="100%" style="stop-color:#B8860B"/>
+                                    </linearGradient>
+                                    <linearGradient id="bodyGrad">
+                                        <stop offset="0%" style="stop-color:#CD853F"/>
+                                        <stop offset="100%" style="stop-color:#8B4513"/>
+                                    </linearGradient>
+                                    <radialGradient id="headGrad">
+                                        <stop offset="0%" style="stop-color:#DEB887"/>
+                                        <stop offset="100%" style="stop-color:#8B4513"/>
+                                    </radialGradient>
+                                    <linearGradient id="tailGrad">
+                                        <stop offset="0%" style="stop-color:#DAA520"/>
+                                        <stop offset="100%" style="stop-color:#B8860B"/>
+                                    </linearGradient>
+                                </defs>
+                                
+                                <animateTransform attributeName="transform" type="rotate" values="0 150 150; 2 150 150; -2 150 150; 0 150 150" dur="6s" repeatCount="indefinite"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-center mb-4 text-yellow-700">🦅 Garuda Pancasila</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-yellow-50 rounded-lg p-4">
+                            <h4 class="font-bold text-yellow-800 mb-3">Lima Sila Pancasila:</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-start">
+                                    <span class="text-lg mr-2">⭐</span>
+                                    <span><strong>1.</strong> Ketuhanan Yang Maha Esa</span>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-lg mr-2">⛓️</span>
+                                    <span><strong>2.</strong> Kemanusiaan yang Adil dan Beradab</span>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-lg mr-2">🌳</span>
+                                    <span><strong>3.</strong> Persatuan Indonesia</span>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-lg mr-2">🐂</span>
+                                    <span><strong>4.</strong> Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan</span>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-lg mr-2">🌾</span>
+                                    <span><strong>5.</strong> Keadilan Sosial bagi Seluruh Rakyat Indonesia</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-orange-50 rounded-lg p-4">
+                            <h4 class="font-bold text-orange-800 mb-2">Simbolisme Garuda:</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• <strong>17 bulu sayap:</strong> Tanggal kemerdekaan</li>
+                                <li>• <strong>8 bulu ekor:</strong> Bulan kemerdekaan</li>
+                                <li>• <strong>45 bulu leher:</strong> Tahun kemerdekaan</li>
+                                <li>• <strong>19 bulu di bawah sayap:</strong> Hari lahir Pancasila</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lagu Kebangsaan -->
+            <div class="card-modern rounded-2xl p-8 shadow-xl mb-8">
+                <h3 class="text-2xl font-bold text-center mb-6 text-blue-700">🎵 Indonesia Raya</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4">Lirik Lengkap:</h4>
+                        <div class="bg-blue-50 rounded-lg p-4 text-sm leading-relaxed">
+                            <p class="mb-3">
+                                <strong>Indonesia tanah airku</strong><br>
+                                Tanah tumpah darahku<br>
+                                Di sanalah aku berdiri<br>
+                                Jadi pandu ibuku
+                            </p>
+                            <p class="mb-3">
+                                <strong>Indonesia kebangsaanku</strong><br>
+                                Bangsa dan tanah airku<br>
+                                Marilah kita berseru<br>
+                                Indonesia bersatu
+                            </p>
+                            <p>
+                                <strong>Hiduplah tanahku</strong><br>
+                                Hiduplah negeriku<br>
+                                Bangsaku rakyatku semuanya<br>
+                                Bangunlah jiwanya<br>
+                                Bangunlah badannya<br>
+                                Untuk Indonesia Raya
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4">Informasi:</h4>
+                        <div class="space-y-4">
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <h5 class="font-bold text-green-800 mb-2">Pencipta:</h5>
+                                <p class="text-sm">Wage Rudolf Supratman (1903-1938)</p>
+                            </div>
+                            
+                            <div class="bg-purple-50 rounded-lg p-4">
+                                <h5 class="font-bold text-purple-800 mb-2">Sejarah:</h5>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Pertama kali dimainkan: 28 Oktober 1928</li>
+                                    <li>• Ditetapkan sebagai lagu kebangsaan: 17 Agustus 1945</li>
+                                    <li>• Dimainkan dalam acara resmi kenegaraan</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-red-50 rounded-lg p-4">
+                                <h5 class="font-bold text-red-800 mb-2">Etika Mendengarkan:</h5>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Berdiri tegak dengan sikap hormat</li>
+                                    <li>• Menghadap bendera jika ada</li>
+                                    <li>• Tidak berbicara atau bergerak</li>
+                                    <li>• Menyanyikan dengan khidmat</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Culture Section -->
+        <section id="culture" class="section-content hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gradient mb-4">🎭 Kekayaan Budaya Nusantara</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Jelajahi keberagaman budaya dari Sabang sampai Merauke yang menjadi kekayaan bangsa Indonesia
+                </p>
+            </div>
+            
+            <!-- Culture Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button onclick="filterCulture('all')" class="culture-filter active bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition-colors">
+                    Semua
+                </button>
+                <button onclick="filterCulture('dance')" class="culture-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">
+                    Tarian
+                </button>
+                <button onclick="filterCulture('music')" class="culture-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">
+                    Musik
+                </button>
+                <button onclick="filterCulture('house')" class="culture-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">
+                    Rumah Adat
+                </button>
+                <button onclick="filterCulture('clothes')" class="culture-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">
+                    Pakaian
+                </button>
+                <button onclick="filterCulture('language')" class="culture-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">
+                    Bahasa
+                </button>
+            </div>
+            
+            <!-- Culture Grid -->
+            <div id="cultureGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tari Kecak -->
+                <div class="culture-item card-modern rounded-2xl p-6 shadow-xl" data-category="dance" data-region="bali">
+                    <div class="text-center mb-4">
+                        <div class="w-20 h-20 mx-auto mb-3">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="50" cy="50" r="45" fill="url(#kecakGrad)" opacity="0.2"/>
+                                <g transform="rotate(0 50 50)">
+                                    <circle cx="50" cy="20" r="4" fill="#8B4513"/>
+                                    <rect x="48" y="24" width="4" height="8" fill="#DC2626"/>
+                                </g>
+                                <g transform="rotate(45 50 50)">
+                                    <circle cx="50" cy="20" r="4" fill="#8B4513"/>
+                                    <rect x="48" y="24" width="4" height="8" fill="#DC2626"/>
+                                </g>
+                                <g transform="rotate(90 50 50)">
+                                    <circle cx="50" cy="20" r="4" fill="#8B4513"/>
+                                    <rect x="48" y="24" width="4" height="8" fill="#DC2626"/>
+                                </g>
+                                <g transform="rotate(135 50 50)">
+                                    <circle cx="50" cy="20" r="4" fill="#8B4513"/>
+                                    <rect x="48" y="24" width="4" height="8" fill="#DC2626"/>
+                                </g>
+                                <defs>
+                                    <radialGradient id="kecakGrad">
+                                        <stop offset="0%" style="stop-color:#FFD700"/>
+                                        <stop offset="100%" style="stop-color:#DC2626"/>
+                                    </radialGradient>
+                                </defs>
+                                <animateTransform attributeName="transform" type="rotate" values="0 50 50; 360 50 50" dur="8s" repeatCount="indefinite"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-red-700">Tari Kecak</h3>
+                        <p class="text-sm text-gray-600">Bali</p>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-sm text-gray-700">
+                            Tarian tradisional Bali yang menggambarkan kisah Ramayana dengan gerakan melingkar dan suara "cak" yang khas.
+                        </p>
+                        <div class="bg-red-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-red-800 text-sm mb-1">Keunikan:</h4>
+                            <ul class="text-xs text-red-700 space-y-1">
+                                <li>• Tidak menggunakan alat musik</li>
+                                <li>• Melibatkan 50-150 penari pria</li>
+                                <li>• Menggabungkan tari, drama, dan musik vokal</li>
+                            </ul>
+                        </div>
+                        <button onclick="showCultureDetail('kecak')" class="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition-colors text-sm">
+                            Pelajari Lebih Lanjut
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Gamelan -->
+                <div class="culture-item card-modern rounded-2xl p-6 shadow-xl" data-category="music" data-region="jawa">
+                    <div class="text-center mb-4">
+                        <div class="w-20 h-20 mx-auto mb-3">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="50" cy="50" r="35" fill="url(#gamelanGrad)" stroke="#B8860B" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="25" fill="none" stroke="#DAA520" stroke-width="1"/>
+                                <circle cx="50" cy="50" r="15" fill="none" stroke="#FFD700" stroke-width="1"/>
+                                <circle cx="50" cy="50" r="8" fill="#FFD700"/>
+                                <rect x="45" y="85" width="10" height="10" fill="#8B4513"/>
+                                <defs>
+                                    <radialGradient id="gamelanGrad">
+                                        <stop offset="0%" style="stop-color:#FFD700"/>
+                                        <stop offset="100%" style="stop-color:#B8860B"/>
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-yellow-700">Gamelan</h3>
+                        <p class="text-sm text-gray-600">Jawa & Bali</p>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-sm text-gray-700">
+                            Ensembel musik tradisional yang terdiri dari berbagai alat musik perkusi, petik, dan tiup dengan harmoni yang khas.
+                        </p>
+                        <div class="bg-yellow-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-yellow-800 text-sm mb-1">Alat Musik:</h4>
+                            <ul class="text-xs text-yellow-700 space-y-1">
+                                <li>• Gong, Kenong, Saron, Bonang</li>
+                                <li>• Suling, Rebab, Gambang</li>
+                                <li>• Kendang sebagai pengatur tempo</li>
+                            </ul>
+                        </div>
+                        <button onclick="showCultureDetail('gamelan')" class="w-full bg-yellow-600 text-white py-2 rounded-lg hover:bg-yellow-700 transition-colors text-sm">
+                            Pelajari Lebih Lanjut
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Rumah Gadang -->
+                <div class="culture-item card-modern rounded-2xl p-6 shadow-xl" data-category="house" data-region="sumatra">
+                    <div class="text-center mb-4">
+                        <div class="w-20 h-20 mx-auto mb-3">
+                            <svg viewBox="0 0 120 80" class="w-full h-full">
+                                <path d="M10 45 Q30 15 60 20 Q90 15 110 45 L100 50 Q80 25 60 25 Q40 25 20 50 Z" fill="#DC2626"/>
+                                <rect x="25" y="45" width="70" height="25" fill="#8B4513"/>
+                                <rect x="30" y="70" width="2" height="8" fill="#654321"/>
+                                <rect x="45" y="70" width="2" height="8" fill="#654321"/>
+                                <rect x="60" y="70" width="2" height="8" fill="#654321"/>
+                                <rect x="75" y="70" width="2" height="8" fill="#654321"/>
+                                <rect x="88" y="70" width="2" height="8" fill="#654321"/>
+                                <path d="M30 50 Q35 45 40 50" stroke="#FFD700" stroke-width="1" fill="none"/>
+                                <path d="M80 50 Q85 45 90 50" stroke="#FFD700" stroke-width="1" fill="none"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-green-700">Rumah Gadang</h3>
+                        <p class="text-sm text-gray-600">Sumatera Barat</p>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-sm text-gray-700">
+                            Rumah adat Minangkabau dengan atap berbentuk tanduk kerbau yang melengkung ke atas, mencerminkan filosofi budaya Minang.
+                        </p>
+                        <div class="bg-green-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-green-800 text-sm mb-1">Filosofi:</h4>
+                            <ul class="text-xs text-green-700 space-y-1">
+                                <li>• Atap melengkung: Tanduk kerbau (simbol kemenangan)</li>
+                                <li>• Rumah panggung: Menghindari banjir dan binatang buas</li>
+                                <li>• Ukiran: Nilai-nilai adat Minangkabau</li>
+                            </ul>
+                        </div>
+                        <button onclick="showCultureDetail('gadang')" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors text-sm">
+                            Pelajari Lebih Lanjut
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Kebaya -->
+                <div class="culture-item card-modern rounded-2xl p-6 shadow-xl" data-category="clothes" data-region="nasional">
+                    <div class="text-center mb-4">
+                        <div class="w-20 h-20 mx-auto mb-3 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full flex items-center justify-center text-3xl">
+                            👘
+                        </div>
+                        <h3 class="text-xl font-bold text-pink-700">Kebaya</h3>
+                        <p class="text-sm text-gray-600">Nasional</p>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-sm text-gray-700">
+                            Pakaian tradisional wanita Indonesia yang elegan, terbuat dari bahan tipis dengan bordir indah dan dipadukan dengan kain batik.
+                        </p>
+                        <div class="bg-pink-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-pink-800 text-sm mb-1">Variasi:</h4>
+                            <ul class="text-xs text-pink-700 space-y-1">
+                                <li>• Kebaya Jawa: Dengan jarik dan sanggul</li>
+                                <li>• Kebaya Bali: Dengan kamen dan selendang</li>
+                                <li>• Kebaya Betawi: Dengan kain batik dan kerudung</li>
+                            </ul>
+                        </div>
+                        <button onclick="showCultureDetail('kebaya')" class="w-full bg-pink-600 text-white py-2 rounded-lg hover:bg-pink-700 transition-colors text-sm">
+                            Pelajari Lebih Lanjut
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Bahasa Jawa -->
+                <div class="culture-item card-modern rounded-2xl p-6 shadow-xl" data-category="language" data-region="jawa">
+                    <div class="text-center mb-4">
+                        <div class="w-20 h-20 mx-auto mb-3 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-3xl">
+                            🗣️
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-700">Bahasa Jawa</h3>
+                        <p class="text-sm text-gray-600">Jawa Tengah & Timur</p>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-sm text-gray-700">
+                            Bahasa daerah dengan sistem tingkatan (unggah-ungguh) yang mencerminkan sopan santun dan hierarki sosial dalam budaya Jawa.
+                        </p>
+                        <div class="bg-blue-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-blue-800 text-sm mb-1">Tingkatan Bahasa:</h4>
+                            <ul class="text-xs text-blue-700 space-y-1">
+                                <li>• Ngoko: Bahasa sehari-hari (informal)</li>
+                                <li>• Madya: Bahasa menengah (semi formal)</li>
+                                <li>• Krama: Bahasa halus (formal/hormat)</li>
+                            </ul>
+                        </div>
+                        <button onclick="showCultureDetail('jawa-language')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                            Pelajari Lebih Lanjut
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Angklung -->
+                <div class="culture-item card-modern rounded-2xl p-6 shadow-xl" data-category="music" data-region="jawa">
+                    <div class="text-center mb-4">
+                        <div class="w-20 h-20 mx-auto mb-3">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <rect x="30" y="20" width="8" height="60" fill="#8B4513" rx="2"/>
+                                <rect x="45" y="25" width="8" height="50" fill="#A0522D" rx="2"/>
+                                <rect x="60" y="30" width="8" height="40" fill="#8B4513" rx="2"/>
+                                <rect x="25" y="15" width="50" height="5" fill="#654321" rx="2"/>
+                                <rect x="25" y="80" width="50" height="5" fill="#654321" rx="2"/>
+                                <rect x="25" y="15" width="5" height="70" fill="#654321" rx="2"/>
+                                <rect x="70" y="15" width="5" height="70" fill="#654321" rx="2"/>
+                                <rect x="45" y="10" width="10" height="8" fill="#8B4513" rx="4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-orange-700">Angklung</h3>
+                        <p class="text-sm text-gray-600">Jawa Barat</p>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-sm text-gray-700">
+                            Alat musik tradisional Sunda yang terbuat dari bambu dan dimainkan dengan cara digoyangkan untuk menghasilkan nada.
+                        </p>
+                        <div class="bg-orange-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-orange-800 text-sm mb-1">Keistimewaan:</h4>
+                            <ul class="text-xs text-orange-700 space-y-1">
+                                <li>• Diakui UNESCO sebagai Warisan Budaya</li>
+                                <li>• Satu angklung menghasilkan satu nada</li>
+                                <li>• Dimainkan secara berkelompok</li>
+                            </ul>
+                        </div>
+                        <button onclick="showCultureDetail('angklung')" class="w-full bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700 transition-colors text-sm">
+                            Pelajari Lebih Lanjut
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="section-content hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gradient mb-4">📅 Perjalanan Sejarah Indonesia</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Menelusuri jejak peradaban dan perjuangan bangsa Indonesia dari masa ke masa
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="space-y-8">
+                    <!-- Era Kerajaan -->
+                    <div class="timeline-item card-modern rounded-2xl p-6 shadow-xl">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-2xl">
+                                👑
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-yellow-700 mb-2">Era Kerajaan Nusantara</h3>
+                                <p class="text-gray-600 mb-3">Abad ke-7 - 16 M</p>
+                                <p class="text-gray-700 mb-4">
+                                    Masa kejayaan kerajaan-kerajaan besar seperti Sriwijaya, Majapahit, Mataram, dan Singhasari 
+                                    yang menguasai jalur perdagangan maritim dan menyebarkan pengaruh budaya Hindu-Buddha.
+                                </p>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="bg-yellow-50 rounded-lg p-3">
+                                        <h4 class="font-semibold text-yellow-800 mb-2">Kerajaan Terkenal:</h4>
+                                        <ul class="text-sm text-yellow-700 space-y-1">
+                                            <li>• Sriwijaya (Palembang)</li>
+                                            <li>• Majapahit (Jawa Timur)</li>
+                                            <li>• Mataram (Jawa Tengah)</li>
+                                            <li>• Gowa-Tallo (Sulawesi)</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-orange-50 rounded-lg p-3">
+                                        <h4 class="font-semibold text-orange-800 mb-2">Warisan:</h4>
+                                        <ul class="text-sm text-orange-700 space-y-1">
+                                            <li>• Candi Borobudur & Prambanan</li>
+                                            <li>• Sistem pemerintahan tradisional</li>
+                                            <li>• Seni dan budaya klasik</li>
+                                            <li>• Jalur perdagangan maritim</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Era Kolonial -->
+                    <div class="timeline-item card-modern rounded-2xl p-6 shadow-xl">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-red-400 to-red-600 rounded-full flex items-center justify-center text-2xl">
+                                ⚔️
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-red-700 mb-2">Era Kolonialisme</h3>
+                                <p class="text-gray-600 mb-3">1602 - 1942</p>
+                                <p class="text-gray-700 mb-4">
+                                    Periode penjajahan oleh VOC dan Belanda yang berlangsung selama 3,5 abad, 
+                                    membawa perubahan besar dalam sistem politik, ekonomi, dan sosial masyarakat Indonesia.
+                                </p>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="bg-red-50 rounded-lg p-3">
+                                        <h4 class="font-semibold text-red-800 mb-2">Perlawanan Heroik:</h4>
+                                        <ul class="text-sm text-red-700 space-y-1">
+                                            <li>• Perang Diponegoro (1825-1830)</li>
+                                            <li>• Perang Aceh (1873-1904)</li>
+                                            <li>• Perang Padri (1803-1837)</li>
+                                            <li>• Perlawanan Sisingamangaraja XII</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-gray-50 rounded-lg p-3">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Dampak:</h4>
+                                        <ul class="text-sm text-gray-700 space-y-1">
+                                            <li>• Sistem tanam paksa</li>
+                                            <li>• Pendidikan modern terbatas</li>
+                                            <li>• Infrastruktur untuk kepentingan kolonial</li>
+                                            <li>• Munculnya kesadaran nasional</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Era Pergerakan -->
+                    <div class="timeline-item card-modern rounded-2xl p-6 shadow-xl">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-2xl">
+                                📚
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-blue-700 mb-2">Era Pergerakan Nasional</h3>
+                                <p class="text-gray-600 mb-3">1908 - 1945</p>
+                                <p class="text-gray-700 mb-4">
+                                    Masa kebangkitan kesadaran nasional yang ditandai dengan berdirinya organisasi-organisasi 
+                                    pergerakan dan perjuangan untuk mencapai kemerdekaan Indonesia.
+                                </p>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="bg-blue-50 rounded-lg p-3">
+                                        <h4 class="font-semibold text-blue-800 mb-2">Organisasi Penting:</h4>
+                                        <ul class="text-sm text-blue-700 space-y-1">
+                                            <li>• Budi Utomo (1908)</li>
+                                            <li>• Sarekat Islam (1912)</li>
+                                            <li>• Indische Partij (1912)</li>
+                                            <li>• PNI (1927)</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-green-50 rounded-lg p-3">
+                                        <h4 class="font-semibold text-green-800 mb-2">Peristiwa Bersejarah:</h4>
+                                        <ul class="text-sm text-green-700 space-y-1">
+                                            <li>• Sumpah Pemuda (1928)</li>
+                                            <li>• Kongres Perempuan (1928)</li>
+                                            <li>• Petisi Sutardjo (1936)</li>
+                                            <li>• BPUPKI & PPKI (1945)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Era Kemerdekaan -->
+                    <div class="timeline-item card-modern rounded-2xl p-6 shadow-xl pulse-glow">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center text-2xl">
+                                🇮🇩
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-red-700 mb-2">Proklamasi Kemerdekaan</h3>
+                                <p class="text-gray-600 mb-3">17 Agustus 1945</p>
+                                <p class="text-gray-700 mb-4">
+                                    Hari bersejarah ketika Ir. Soekarno dan Drs. Mohammad Hatta memproklamasikan kemerdekaan Indonesia 
+                                    di Jalan Pegangsaan Timur 56, Jakarta, menandai lahirnya Republik Indonesia.
+                                </p>
+                                <div class="bg-red-50 rounded-lg p-4 border-l-4 border-red-500">
+                                    <h4 class="font-semibold text-red-800 mb-2">Teks Proklamasi:</h4>
+                                    <blockquote class="text-sm text-red-700 italic">
+                                        "Kami bangsa Indonesia dengan ini menyatakan kemerdekaan Indonesia. 
+                                        Hal-hal yang mengenai pemindahan kekuasaan dan lain-lain, 
+                                        diselenggarakan dengan cara seksama dan dalam tempo yang sesingkat-singkatnya."
+                                    </blockquote>
+                                    <cite class="text-xs text-red-600 mt-2 block">Jakarta, 17 Agustus 1945<br>Atas nama bangsa Indonesia<br>Soekarno - Hatta</cite>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Era Modern -->
+                    <div class="timeline-item card-modern rounded-2xl p-6 shadow-xl">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-2xl">
+                                🏗️
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-green-700 mb-2">Indonesia Modern</h3>
+                                <p class="text-gray-600 mb-3">1945 - Sekarang</p>
+                                <p class="text-gray-700 mb-4">
+                                    Perjalanan Indonesia sebagai negara merdeka melalui berbagai era kepemimpinan, 
+                                    dari Orde Lama, Orde Baru, hingga Era Reformasi yang berlangsung hingga saat ini.
+                                </p>
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <div class="bg-yellow-50 rounded-lg p-3">
+                                        <h4 class="font-semibold text-yellow-800 mb-2">Orde Lama</h4>
+                                        <p class="text-xs text-yellow-700">1945-1966<br>Era Soekarno</p>
+                                    </div>
+                                    <div class="bg-blue-50 rounded-lg p-3">
+                                        <h4 class="font-semibold text-blue-800 mb-2">Orde Baru</h4>
+                                        <p class="text-xs text-blue-700">1966-1998<br>Era Soeharto</p>
+                                    </div>
+                                    <div class="bg-green-50 rounded-lg p-3">
+                                        <h4 class="font-semibold text-green-800 mb-2">Era Reformasi</h4>
+                                        <p class="text-xs text-green-700">1998-Sekarang<br>Demokrasi</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Map Section -->
+        <section id="interactive" class="section-content hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gradient mb-4">🗺️ Peta Interaktif Indonesia</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Jelajahi keberagaman budaya Indonesia melalui peta interaktif yang menampilkan informasi setiap daerah
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Map Area -->
+                <div class="lg:col-span-2">
+                    <div class="card-modern rounded-2xl p-6 shadow-xl interactive-map">
+                        <h3 class="text-2xl font-bold text-center mb-6 text-blue-700">Peta Nusantara</h3>
+                        
+                        <!-- Simplified Indonesia Map -->
+                        <div class="relative w-full h-96 bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl overflow-hidden">
+                            <!-- Ocean background -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-300 to-blue-500"></div>
+                            
+                            <!-- Islands (clickable areas) -->
+                            <!-- Sumatra -->
+                            <div class="absolute top-16 left-8 w-16 h-32 bg-green-500 rounded-lg cursor-pointer hover:bg-green-600 transition-colors transform hover:scale-105" 
+                                 onclick="showRegionInfo('sumatra')" title="Sumatra">
+                                <div class="text-white text-xs text-center mt-2 font-semibold">Sumatra</div>
+                            </div>
+                            
+                            <!-- Java -->
+                            <div class="absolute bottom-20 left-20 w-24 h-8 bg-green-600 rounded-lg cursor-pointer hover:bg-green-700 transition-colors transform hover:scale-105" 
+                                 onclick="showRegionInfo('java')" title="Jawa">
+                                <div class="text-white text-xs text-center mt-1 font-semibold">Jawa</div>
+                            </div>
+                            
+                            <!-- Kalimantan -->
+                            <div class="absolute top-20 left-32 w-20 h-24 bg-green-400 rounded-lg cursor-pointer hover:bg-green-500 transition-colors transform hover:scale-105" 
+                                 onclick="showRegionInfo('kalimantan')" title="Kalimantan">
+                                <div class="text-white text-xs text-center mt-2 font-semibold">Kalimantan</div>
+                            </div>
+                            
+                            <!-- Sulawesi -->
+                            <div class="absolute top-24 right-32 w-12 h-20 bg-green-500 rounded-lg cursor-pointer hover:bg-green-600 transition-colors transform hover:scale-105" 
+                                 onclick="showRegionInfo('sulawesi')" title="Sulawesi">
+                                <div class="text-white text-xs text-center mt-2 font-semibold">Sulawesi</div>
+                            </div>
+                            
+                            <!-- Papua -->
+                            <div class="absolute top-28 right-8 w-20 h-16 bg-green-600 rounded-lg cursor-pointer hover:bg-green-700 transition-colors transform hover:scale-105" 
+                                 onclick="showRegionInfo('papua')" title="Papua">
+                                <div class="text-white text-xs text-center mt-2 font-semibold">Papua</div>
+                            </div>
+                            
+                            <!-- Bali & Nusa Tenggara -->
+                            <div class="absolute bottom-16 right-40 w-8 h-4 bg-green-500 rounded cursor-pointer hover:bg-green-600 transition-colors transform hover:scale-105" 
+                                 onclick="showRegionInfo('bali')" title="Bali & Nusa Tenggara">
+                                <div class="text-white text-xs text-center font-semibold">Bali</div>
+                            </div>
+                            
+                            <!-- Maluku -->
+                            <div class="absolute top-32 right-20 w-6 h-6 bg-green-400 rounded-full cursor-pointer hover:bg-green-500 transition-colors transform hover:scale-105" 
+                                 onclick="showRegionInfo('maluku')" title="Maluku">
+                            </div>
+                            
+                            <!-- Compass -->
+                            <div class="absolute top-4 right-4 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center">
+                                <div class="text-red-600 font-bold text-sm">N</div>
+                            </div>
+                            
+                            <!-- Legend -->
+                            <div class="absolute bottom-4 left-4 bg-white rounded-lg p-2 shadow-lg">
+                                <div class="text-xs font-semibold mb-1">Klik pulau untuk info</div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 bg-green-500 rounded"></div>
+                                    <span class="text-xs">Pulau Utama</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 text-center">
+                            <p class="text-sm text-gray-600">
+                                Klik pada setiap pulau untuk melihat informasi budaya dan keunikan daerah tersebut
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Region Info Panel -->
+                <div class="space-y-6">
+                    <div id="regionInfo" class="card-modern rounded-2xl p-6 shadow-xl">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">📍 Informasi Daerah</h3>
+                        <div class="text-center text-gray-500">
+                            <div class="text-4xl mb-2">🗺️</div>
+                            <p>Klik pada peta untuk melihat informasi daerah</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="card-modern rounded-2xl p-6 shadow-xl">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">📊 Statistik Indonesia</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Luas Wilayah:</span>
+                                <span class="font-semibold">1.904.569 km²</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Jumlah Pulau:</span>
+                                <span class="font-semibold">17.508 pulau</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Populasi:</span>
+                                <span class="font-semibold">273+ juta</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Ibu Kota:</span>
+                                <span class="font-semibold">Jakarta</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Zona Waktu:</span>
+                                <span class="font-semibold">3 zona</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cultural Highlights -->
+                    <div class="card-modern rounded-2xl p-6 shadow-xl">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">🎭 Sorotan Budaya</h3>
+                        <div class="space-y-3">
+                            <div class="bg-red-50 rounded-lg p-3">
+                                <h4 class="font-semibold text-red-800 text-sm">Batik</h4>
+                                <p class="text-xs text-red-700">Warisan UNESCO dari Jawa</p>
+                            </div>
+                            <div class="bg-blue-50 rounded-lg p-3">
+                                <h4 class="font-semibold text-blue-800 text-sm">Wayang</h4>
+                                <p class="text-xs text-blue-700">Seni pertunjukan tradisional</p>
+                            </div>
+                            <div class="bg-green-50 rounded-lg p-3">
+                                <h4 class="font-semibold text-green-800 text-sm">Rendang</h4>
+                                <p class="text-xs text-green-700">Masakan terlezat dunia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section-content hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gradient mb-4">🧠 Kuis Budaya Indonesia</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Uji pengetahuan Anda tentang kekayaan budaya dan sejarah Indonesia melalui kuis interaktif
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Quiz Stats -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="card-modern rounded-2xl p-6 shadow-xl text-center">
+                        <div class="text-3xl mb-2">🏆</div>
+                        <div class="text-2xl font-bold text-yellow-600" id="quizScore">0</div>
+                        <div class="text-sm text-gray-600">Skor Anda</div>
+                    </div>
+                    <div class="card-modern rounded-2xl p-6 shadow-xl text-center">
+                        <div class="text-3xl mb-2">📝</div>
+                        <div class="text-2xl font-bold text-blue-600" id="quizProgress">0/10</div>
+                        <div class="text-sm text-gray-600">Progres</div>
+                    </div>
+                    <div class="card-modern rounded-2xl p-6 shadow-xl text-center">
+                        <div class="text-3xl mb-2">⏱️</div>
+                        <div class="text-2xl font-bold text-green-600" id="quizTimer">30</div>
+                        <div class="text-sm text-gray-600">Detik</div>
+                    </div>
+                </div>
+                
+                <!-- Quiz Container -->
+                <div id="quizContainer" class="card-modern rounded-2xl p-8 shadow-xl">
+                    <!-- Start Screen -->
+                    <div id="quizStart" class="text-center">
+                        <div class="text-6xl mb-6">🎯</div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Siap untuk Tantangan?</h3>
+                        <p class="text-gray-600 mb-6">
+                            Kuis ini terdiri dari 10 pertanyaan tentang budaya, sejarah, dan tradisi Indonesia. 
+                            Setiap pertanyaan memiliki batas waktu 30 detik.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4 mb-6">
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-blue-800 mb-2">Kategori Soal:</h4>
+                                <ul class="text-sm text-blue-700 space-y-1">
+                                    <li>• Sejarah Indonesia</li>
+                                    <li>• Budaya Daerah</li>
+                                    <li>• Simbol Negara</li>
+                                    <li>• Tradisi & Adat</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-green-800 mb-2">Sistem Penilaian:</h4>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>• Jawaban benar: +10 poin</li>
+                                    <li>• Bonus kecepatan: +5 poin</li>
+                                    <li>• Jawaban salah: 0 poin</li>
+                                    <li>• Skor maksimal: 150 poin</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button onclick="startQuiz()" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:from-purple-700 hover:to-indigo-700 transition-all transform hover:scale-105 shadow-lg">
+                            🚀 Mulai Kuis
+                        </button>
+                    </div>
+                    
+                    <!-- Quiz Question -->
+                    <div id="quizQuestion" class="hidden">
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-sm text-gray-600">Pertanyaan <span id="currentQuestion">1</span> dari 10</span>
+                                <div class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                    <span id="timeLeft">30</span>s
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="progressBar" class="bg-gradient-to-r from-purple-600 to-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mb-8">
+                            <div id="questionIcon" class="text-6xl mb-4">❓</div>
+                            <h3 id="questionText" class="text-xl font-bold text-gray-800 mb-2">Loading...</h3>
+                            <p id="questionCategory" class="text-sm text-gray-600">Kategori</p>
+                        </div>
+                        
+                        <div id="answerOptions" class="grid md:grid-cols-2 gap-4">
+                            <!-- Options will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Quiz Results -->
+                    <div id="quizResults" class="hidden text-center">
+                        <div id="resultIcon" class="text-6xl mb-4">🎉</div>
+                        <h3 id="resultTitle" class="text-2xl font-bold text-gray-800 mb-2">Selamat!</h3>
+                        <p id="resultMessage" class="text-gray-600 mb-6">Anda telah menyelesaikan kuis!</p>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 mb-6">
+                            <div class="bg-yellow-50 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-yellow-600" id="finalScore">0</div>
+                                <div class="text-sm text-yellow-800">Skor Total</div>
+                            </div>
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-green-600" id="correctAnswers">0</div>
+                                <div class="text-sm text-green-800">Jawaban Benar</div>
+                            </div>
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-blue-600" id="accuracy">0%</div>
+                                <div class="text-sm text-blue-800">Akurasi</div>
+                            </div>
+                        </div>
+                        
+                        <div id="resultFeedback" class="bg-gray-50 rounded-lg p-4 mb-6">
+                            <p class="text-gray-700">Feedback akan muncul di sini</p>
+                        </div>
+                        
+                        <div class="space-x-4">
+                            <button onclick="restartQuiz()" class="bg-gradient-to-r from-green-600 to-teal-600 text-white px-6 py-3 rounded-full hover:from-green-700 hover:to-teal-700 transition-all">
+                                🔄 Ulangi Kuis
+                            </button>
+                            <button onclick="showSection('culture')" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-full hover:from-purple-700 hover:to-pink-700 transition-all">
+                                📚 Pelajari Lebih Lanjut
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="hero-gradient text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">🇮🇩 Cinta-Nusantara</h3>
+                    <p class="text-sm opacity-90 leading-relaxed">
+                        Platform digital untuk melestarikan dan mempromosikan kekayaan warisan budaya Indonesia 
+                        kepada generasi masa depan.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Jelajahi</h4>
+                    <ul class="space-y-2 text-sm opacity-90">
+                        <li><a href="#" onclick="showSection('symbols')" class="hover:text-yellow-300 transition-colors">Simbol Negara</a></li>
+                        <li><a href="#" onclick="showSection('culture')" class="hover:text-yellow-300 transition-colors">Budaya Daerah</a></li>
+                        <li><a href="#" onclick="showSection('timeline')" class="hover:text-yellow-300 transition-colors">Sejarah</a></li>
+                        <li><a href="#" onclick="showSection('interactive')" class="hover:text-yellow-300 transition-colors">Peta Interaktif</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Fitur</h4>
+                    <ul class="space-y-2 text-sm opacity-90">
+                        <li><a href="#" onclick="showSection('quiz')" class="hover:text-yellow-300 transition-colors">Kuis Budaya</a></li>
+                        <li><a href="#" class="hover:text-yellow-300 transition-colors">Pencarian</a></li>
+                        <li><a href="#" class="hover:text-yellow-300 transition-colors">Konten Interaktif</a></li>
+                        <li><a href="#" class="hover:text-yellow-300 transition-colors">Informasi Terkini</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-sm opacity-90">
+                        <li>📧 info@cinta-nusantara.id</li>
+                        <li>📱 +62 21 1234 5678</li>
+                        <li>📍 Jakarta, Indonesia</li>
+                        <li>🌐 www.kangruli.web.id</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 pt-8 text-center">
+                <div class="flex justify-center items-center space-x-4 mb-4">
+                    <span class="text-3xl floating-animation">🏛️</span>
+                    <h3 class="text-2xl font-bold">Bhinneka Tunggal Ika</h3>
+                    <span class="text-3xl floating-animation" style="animation-delay: -2s;">🎭</span>
+                </div>
+                <p class="text-lg opacity-90 mb-2">"Berbeda-beda tetapi tetap satu"</p>
+                <p class="text-sm opacity-75">© 2024 Cinta-Nusantara. Melestarikan budaya untuk masa depan bangsa.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentQuizQuestion = 0;
+        let quizScore = 0;
+        let quizTimer = null;
+        let timeLeft = 30;
+        let correctAnswersCount = 0;
+        
+        // Quiz questions database
+        const quizQuestions = [
+            {
+                question: "Kapan Indonesia memproklamasikan kemerdekaannya?",
+                options: ["17 Agustus 1945", "17 Agustus 1944", "1 Juni 1945", "20 Mei 1945"],
+                correct: 0,
+                category: "Sejarah",
+                icon: "🇮🇩"
+            },
+            {
+                question: "Siapa pencipta lagu kebangsaan Indonesia Raya?",
+                options: ["Ismail Marzuki", "Wage Rudolf Supratman", "Gesang", "Cornel Simanjuntak"],
+                correct: 1,
+                category: "Budaya",
+                icon: "🎵"
+            },
+            {
+                question: "Berapa jumlah sila dalam Pancasila?",
+                options: ["4", "5", "6", "7"],
+                correct: 1,
+                category: "Simbol Negara",
+                icon: "🦅"
+            },
+            {
+                question: "Tari Kecak berasal dari daerah mana?",
+                options: ["Jawa Tengah", "Jawa Barat", "Bali", "Sumatra"],
+                correct: 2,
+                category: "Budaya Daerah",
+                icon: "💃"
+            },
+            {
+                question: "Apa makna warna merah pada bendera Indonesia?",
+                options: ["Kesucian", "Keberanian", "Kemakmuran", "Kedamaian"],
+                correct: 1,
+                category: "Simbol Negara",
+                icon: "🏴"
+            },
+            {
+                question: "Rumah Gadang adalah rumah adat dari daerah?",
+                options: ["Jawa Barat", "Sumatra Utara", "Sumatra Barat", "Kalimantan"],
+                correct: 2,
+                category: "Budaya Daerah",
+                icon: "🏠"
+            },
+            {
+                question: "Alat musik Angklung berasal dari daerah?",
+                options: ["Jawa Tengah", "Jawa Barat", "Bali", "Sumatra"],
+                correct: 1,
+                category: "Budaya Daerah",
+                icon: "🎼"
+            },
+            {
+                question: "Berapa jumlah bulu pada sayap Garuda Pancasila?",
+                options: ["15", "17", "19", "21"],
+                correct: 1,
+                category: "Simbol Negara",
+                icon: "🦅"
+            },
+            {
+                question: "Kerajaan Majapahit berpusat di daerah?",
+                options: ["Jawa Tengah", "Jawa Barat", "Jawa Timur", "Sumatra"],
+                correct: 2,
+                category: "Sejarah",
+                icon: "👑"
+            },
+            {
+                question: "Bahasa daerah yang memiliki tingkatan (unggah-ungguh) adalah?",
+                options: ["Bahasa Sunda", "Bahasa Jawa", "Bahasa Batak", "Bahasa Minang"],
+                correct: 1,
+                category: "Budaya Daerah",
+                icon: "🗣️"
+            }
+        ];
+        
+        // Search functionality
+        const searchData = [
+            { title: "Bendera Merah Putih", category: "Simbol Negara", section: "symbols" },
+            { title: "Garuda Pancasila", category: "Simbol Negara", section: "symbols" },
+            { title: "Indonesia Raya", category: "Lagu Kebangsaan", section: "symbols" },
+            { title: "Tari Kecak", category: "Budaya Daerah", section: "culture" },
+            { title: "Gamelan", category: "Musik Tradisional", section: "culture" },
+            { title: "Rumah Gadang", category: "Rumah Adat", section: "culture" },
+            { title: "Kebaya", category: "Pakaian Tradisional", section: "culture" },
+            { title: "Angklung", category: "Alat Musik", section: "culture" },
+            { title: "Proklamasi Kemerdekaan", category: "Sejarah", section: "timeline" },
+            { title: "Sumpah Pemuda", category: "Sejarah", section: "timeline" },
+            { title: "Bahasa Jawa", category: "Bahasa Daerah", section: "culture" }
+        ];
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('overview');
+            animateCounters();
+            setupSearch();
+        });
+        
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update navigation buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-white', 'scale-105');
+            });
+            
+            // Add active state to clicked button
+            if (event && event.target) {
+                event.target.classList.add('ring-2', 'ring-white', 'scale-105');
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Add slide-in animation to content
+            const activeSection = document.getElementById(sectionId);
+            activeSection.classList.add('slide-in');
+        }
+        
+        // Animate counters
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stats-counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current).toLocaleString();
+                    }
+                }, 20);
+            });
+        }
+        
+        // Search functionality
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+            
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase().trim();
+                
+                if (query.length < 2) {
+                    searchResults.classList.add('hidden');
+                    return;
+                }
+                
+                const results = searchData.filter(item => 
+                    item.title.toLowerCase().includes(query) || 
+                    item.category.toLowerCase().includes(query)
+                );
+                
+                if (results.length > 0) {
+                    searchResults.innerHTML = results.map(result => `
+                        <div class="p-3 hover:bg-gray-100 cursor-pointer rounded-lg transition-colors" 
+                             onclick="searchNavigate('${result.section}')">
+                            <div class="font-semibold">${highlightText(result.title, query)}</div>
+                            <div class="text-sm text-gray-600">${result.category}</div>
+                        </div>
+                    `).join('');
+                    searchResults.classList.remove('hidden');
+                } else {
+                    searchResults.innerHTML = '<div class="p-3 text-gray-500">Tidak ada hasil ditemukan</div>';
+                    searchResults.classList.remove('hidden');
+                }
+            });
+            
+            // Hide results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.classList.add('hidden');
+                }
+            });
+        }
+        
+        function highlightText(text, query) {
+            const regex = new RegExp(`(${query})`, 'gi');
+            return text.replace(regex, '<span class="search-highlight">$1</span>');
+        }
+        
+        function searchNavigate(section) {
+            showSection(section);
+            document.getElementById('searchResults').classList.add('hidden');
+            document.getElementById('searchInput').value = '';
+        }
+        
+        // Culture filter functionality
+        function filterCulture(category) {
+            const items = document.querySelectorAll('.culture-item');
+            const buttons = document.querySelectorAll('.culture-filter');
+            
+            // Update button states
+            buttons.forEach(btn => {
+                btn.classList.remove('active', 'bg-purple-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('active', 'bg-purple-600', 'text-white');
+            
+            // Filter items
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                    item.classList.add('slide-in');
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // Interactive map functionality
+        function showRegionInfo(region) {
+            const regionInfo = document.getElementById('regionInfo');
+            const regionData = {
+                sumatra: {
+                    name: "Sumatra",
+                    icon: "🌴",
+                    description: "Pulau terbesar keenam di dunia dengan kekayaan alam dan budaya yang luar biasa.",
+                    highlights: [
+                        "Rumah Gadang (Minangkabau)",
+                        "Tari Tor-Tor (Batak)",
+                        "Rendang (Masakan Padang)",
+                        "Danau Toba"
+                    ],
+                    provinces: "10 Provinsi",
+                    population: "58+ juta jiwa"
+                },
+                java: {
+                    name: "Jawa",
+                    icon: "🏛️",
+                    description: "Jantung peradaban Indonesia dengan kepadatan penduduk tertinggi dan pusat pemerintahan.",
+                    highlights: [
+                        "Candi Borobudur & Prambanan",
+                        "Batik (Warisan UNESCO)",
+                        "Wayang Kulit",
+                        "Keraton Yogyakarta"
+                    ],
+                    provinces: "6 Provinsi",
+                    population: "145+ juta jiwa"
+                },
+                kalimantan: {
+                    name: "Kalimantan",
+                    icon: "🌳",
+                    description: "Pulau terbesar ketiga di dunia dengan hutan hujan tropis dan keanekaragaman hayati tinggi.",
+                    highlights: [
+                        "Rumah Betang (Dayak)",
+                        "Tari Kancet Papatai",
+                        "Sungai Mahakam",
+                        "Orangutan Kalimantan"
+                    ],
+                    provinces: "5 Provinsi",
+                    population: "16+ juta jiwa"
+                },
+                sulawesi: {
+                    name: "Sulawesi",
+                    icon: "🦋",
+                    description: "Pulau dengan bentuk unik menyerupai anggrek dan budaya maritim yang kuat.",
+                    highlights: [
+                        "Tongkonan (Toraja)",
+                        "Tari Pakarena (Makassar)",
+                        "Upacara Rambu Solo",
+                        "Taman Nasional Bunaken"
+                    ],
+                    provinces: "6 Provinsi",
+                    population: "19+ juta jiwa"
+                },
+                papua: {
+                    name: "Papua",
+                    icon: "🏔️",
+                    description: "Pulau dengan keanekaragaman budaya tertinggi dan alam yang masih sangat alami.",
+                    highlights: [
+                        "Rumah Honai",
+                        "Tari Yospan",
+                        "Puncak Jaya Wijaya",
+                        "Cenderawasih"
+                    ],
+                    provinces: "2 Provinsi",
+                    population: "5+ juta jiwa"
+                },
+                bali: {
+                    name: "Bali & Nusa Tenggara",
+                    icon: "🏖️",
+                    description: "Destinasi wisata dunia dengan budaya Hindu yang kuat dan keindahan alam yang memukau.",
+                    highlights: [
+                        "Pura Besakih",
+                        "Tari Kecak & Legong",
+                        "Subak (Sistem Irigasi)",
+                        "Komodo (NTT)"
+                    ],
+                    provinces: "3 Provinsi",
+                    population: "15+ juta jiwa"
+                },
+                maluku: {
+                    name: "Maluku",
+                    icon: "🏝️",
+                    description: "Kepulauan rempah-rempah yang menjadi pusat perdagangan dunia di masa lalu.",
+                    highlights: [
+                        "Rumah Baileo",
+                        "Tari Cakalele",
+                        "Kepulauan Banda",
+                        "Pala & Cengkeh"
+                    ],
+                    provinces: "2 Provinsi",
+                    population: "3+ juta jiwa"
+                }
+            };
+            
+            const data = regionData[region];
+            if (data) {
+                regionInfo.innerHTML = `
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-2">${data.icon}</div>
+                        <h3 class="text-xl font-bold text-gray-800">${data.name}</h3>
+                    </div>
+                    <p class="text-sm text-gray-700 mb-4">${data.description}</p>
+                    <div class="space-y-3">
+                        <div class="bg-blue-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-blue-800 text-sm mb-2">Keunikan Budaya:</h4>
+                            <ul class="text-xs text-blue-700 space-y-1">
+                                ${data.highlights.map(item => `<li>• ${item}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="bg-green-50 rounded-lg p-2 text-center">
+                                <div class="text-xs text-green-800 font-semibold">${data.provinces}</div>
+                            </div>
+                            <div class="bg-purple-50 rounded-lg p-2 text-center">
+                                <div class="text-xs text-purple-800 font-semibold">${data.population}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Quiz functionality
+        function startQuiz() {
+            document.getElementById('quizStart').classList.add('hidden');
+            document.getElementById('quizQuestion').classList.remove('hidden');
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            correctAnswersCount = 0;
+            showQuestion();
+        }
+        
+        function showQuestion() {
+            if (currentQuizQuestion >= quizQuestions.length) {
+                showResults();
+                return;
+            }
+            
+            const question = quizQuestions[currentQuizQuestion];
+            document.getElementById('currentQuestion').textContent = currentQuizQuestion + 1;
+            document.getElementById('questionIcon').textContent = question.icon;
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('questionCategory').textContent = question.category;
+            document.getElementById('progressBar').style.width = `${((currentQuizQuestion + 1) / quizQuestions.length) * 100}%`;
+            
+            const optionsContainer = document.getElementById('answerOptions');
+            optionsContainer.innerHTML = question.options.map((option, index) => `
+                <button onclick="selectAnswer(${index})" class="answer-option bg-white border-2 border-gray-200 rounded-xl p-4 text-left hover:border-purple-400 hover:bg-purple-50 transition-all transform hover:scale-105">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center mr-3 text-sm font-semibold">
+                            ${String.fromCharCode(65 + index)}
+                        </div>
+                        <span>${option}</span>
+                    </div>
+                </button>
+            `).join('');
+            
+            startTimer();
+        }
+        
+        function startTimer() {
+            timeLeft = 30;
+            document.getElementById('timeLeft').textContent = timeLeft;
+            
+            quizTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timeLeft').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    selectAnswer(-1); // Time's up
+                }
+            }, 1000);
+        }
+        
+        function selectAnswer(selectedIndex) {
+            clearInterval(quizTimer);
+            
+            const question = quizQuestions[currentQuizQuestion];
+            const options = document.querySelectorAll('.answer-option');
+            
+            // Disable all options
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            // Show correct/incorrect
+            options.forEach((option, index) => {
+                if (index === question.correct) {
+                    option.classList.add('border-green-500', 'bg-green-100');
+                } else if (index === selectedIndex && selectedIndex !== question.correct) {
+                    option.classList.add('border-red-500', 'bg-red-100');
+                }
+            });
+            
+            // Calculate score
+            if (selectedIndex === question.correct) {
+                correctAnswersCount++;
+                let points = 10;
+                if (timeLeft > 20) points += 5; // Speed bonus
+                quizScore += points;
+            }
+            
+            // Update display
+            document.getElementById('quizScore').textContent = quizScore;
+            document.getElementById('quizProgress').textContent = `${currentQuizQuestion + 1}/10`;
+            
+            // Next question after delay
+            setTimeout(() => {
+                currentQuizQuestion++;
+                showQuestion();
+            }, 2000);
+        }
+        
+        function showResults() {
+            document.getElementById('quizQuestion').classList.add('hidden');
+            document.getElementById('quizResults').classList.remove('hidden');
+            
+            const accuracy = Math.round((correctAnswersCount / quizQuestions.length) * 100);
+            
+            document.getElementById('finalScore').textContent = quizScore;
+            document.getElementById('correctAnswers').textContent = correctAnswersCount;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+            
+            // Determine result message
+            let resultIcon = '🎉';
+            let resultTitle = 'Selamat!';
+            let resultMessage = '';
+            let feedback = '';
+            
+            if (accuracy >= 90) {
+                resultIcon = '🏆';
+                resultTitle = 'Luar Biasa!';
+                resultMessage = 'Anda adalah ahli budaya Indonesia!';
+                feedback = 'Pengetahuan Anda tentang budaya Indonesia sangat mendalam. Anda layak menjadi duta budaya!';
+            } else if (accuracy >= 70) {
+                resultIcon = '🎉';
+                resultTitle = 'Bagus Sekali!';
+                resultMessage = 'Pengetahuan budaya Anda sangat baik!';
+                feedback = 'Anda memiliki pemahaman yang solid tentang budaya Indonesia. Terus pelajari lebih banyak!';
+            } else if (accuracy >= 50) {
+                resultIcon = '👍';
+                resultTitle = 'Cukup Baik!';
+                resultMessage = 'Masih ada ruang untuk belajar lebih banyak.';
+                feedback = 'Pengetahuan dasar Anda sudah cukup baik. Jelajahi lebih banyak konten untuk meningkatkan pemahaman!';
+            } else {
+                resultIcon = '📚';
+                resultTitle = 'Terus Belajar!';
+                resultMessage = 'Mari pelajari lebih banyak tentang budaya Indonesia.';
+                feedback = 'Jangan menyerah! Budaya Indonesia sangat kaya dan menarik untuk dipelajari. Mulai dari hal-hal dasar!';
+            }
+            
+            document.getElementById('resultIcon').textContent = resultIcon;
+            document.getElementById('resultTitle').textContent = resultTitle;
+            document.getElementById('resultMessage').textContent = resultMessage;
+            document.getElementById('resultFeedback').innerHTML = `<p class="text-gray-700">${feedback}</p>`;
+        }
+        
+        function restartQuiz() {
+            document.getElementById('quizResults').classList.add('hidden');
+            document.getElementById('quizStart').classList.remove('hidden');
+            
+            // Reset quiz state
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            correctAnswersCount = 0;
+            document.getElementById('quizScore').textContent = '0';
+            document.getElementById('quizProgress').textContent = '0/10';
+            document.getElementById('quizTimer').textContent = '30';
+        }
+        
+        // Culture detail modal (placeholder)
+        function showCultureDetail(item) {
+            alert(`Fitur detail untuk ${item} akan segera hadir! Dalam versi lengkap, ini akan membuka modal dengan informasi mendalam tentang budaya tersebut.`);
+        }
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Parallax effect for hero section
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector('.hero-gradient');
+                if (parallax) {
+                    const speed = scrolled * 0.5;
+                    parallax.style.transform = `translateY(${speed}px)`;
+                }
+            });
+            
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('slide-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all cards
+            document.querySelectorAll('.card-modern').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98abb63db0533e26',t:'MTc1OTgyMjQyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
